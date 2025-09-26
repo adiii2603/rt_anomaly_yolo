@@ -1,0 +1,28 @@
+# Runtime configuration for real-time anomaly detection
+device: 0              # 0 -> first CUDA device; -1 -> CPU
+model: yolov8n.pt      # will be overridden by --weights if provided
+source: 0              # 0 for webcam; or RTSP URL
+imgsz: 640
+conf: 0.25
+iou: 0.45
+max_det: 300
+
+# Classes to treat as anomaly (by class indices in your dataset.yaml)
+anomaly_class_ids: [0]  # e.g., 0:'anomaly', add others if needed
+
+# Temporal smoothing of anomaly score
+smoothing:
+  window: 12           # number of frames for moving average
+  min_frames: 6        # min frames before enabling alerts
+
+# Alerting
+alerting:
+  score_threshold: 0.5     # smoothed score threshold to trigger an event
+  cooldown_sec: 20         # suppress duplicate alerts within this window
+  snapshot: true           # save annotated frame on alert
+  email:
+    enabled: false
+    to: "ops-team@example.com"
+    from: "notifier@example.com"
+    subject: "[ALERT] Operational anomaly detected"
+    # For yagmail: store app password securely (env var recommended)

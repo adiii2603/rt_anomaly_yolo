@@ -1,0 +1,6 @@
+# Synthetic toy dataset for anomaly detection
+path: data
+train: images/train
+val: images/val
+names:
+  0: anomaly

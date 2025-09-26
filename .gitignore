@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+env/
+venv/
+
+# OS/IDE
+.DS_Store
+Thumbs.db
+.vscode/*
+
+# Project outputs & big dirs
+runs/
+weights/*.pt
+data/images/
+data/labels/
+data/raw/
+*.mp4
+*.avi
+*.mov
+*.zip
+
+# allow small config files in data/
+!data/dataset.yaml
